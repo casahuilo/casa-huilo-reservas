@@ -22,8 +22,9 @@ Panel web **mobile-first** para gestionar las reservas de las 4 habitaciones de 
   - Botón **Eliminar** con confirmación inline en 2 pasos.
 - **Confirmación rápida por WhatsApp**:
   - Al abrir una reserva existente (no bloqueada), muestra un acceso directo a `https://wa.me/...` con un mensaje de confirmación prellenado (huésped, habitación, fechas, noches y personas). Normaliza automáticamente celulares chilenos de 9 dígitos (`9XXXXXXXX` → `569XXXXXXXX`).
-- **Feedback visual y modo respaldo**:
+- **Feedback visual, PWA y modo respaldo**:
   - Notificaciones tipo **toast** y spinners al crear, editar, eliminar o recargar.
+  - **PWA instalable** (`manifest.webmanifest`, Service Worker `/sw.js`, íconos PNG `192×192` y `512×512`, botón **Instalar** en el header en navegadores compatibles y caché offline de última lectura en `localStorage`).
   - Si `VITE_APPS_SCRIPT_URL` no está configurada, inicia automáticamente con **datos mock** para probar toda la interfaz de inmediato.
 
 ---
@@ -117,21 +118,28 @@ Se envía con `Content-Type: text/plain;charset=utf-8` (para evitar preflight CO
 ```text
 casa-huilo-reservas/
 ├── public/
-│   └── logo-casa-huilo.jpg        # Logo oficial y favicon
+│   ├── icons/
+│   │   ├── icon-192.png           # Ícono PWA 192×192
+│   │   └── icon-512.png           # Ícono PWA 512×512
+│   ├── logo-casa-huilo.jpg        # Logo oficial
+│   ├── manifest.webmanifest       # Manifiesto PWA
+│   └── sw.js                      # Service Worker (caché del shell)
 ├── src/
 │   ├── components/
-│   │   ├── Header.tsx             # Encabezado con logo, Recargar y + Nueva Reserva
+│   │   ├── Header.tsx             # Encabezado con logo, Instalar, Recargar y + Nueva Reserva
 │   │   ├── TimelineGrid.tsx       # Grilla desktop de 4 habitaciones × 14 días
 │   │   ├── MobileReservaList.tsx  # Vista móvil con filtro de habitación y tarjetas
 │   │   ├── ReservaFormModal.tsx   # Modal/Drawer Crear, Editar, Eliminar y WhatsApp
 │   │   └── ToastContainer.tsx     # Notificaciones toast de estado
+│   ├── hooks/
+│   │   └── usePwaInstall.ts       # Hook para evento beforeinstallprompt
 │   ├── services/
 │   │   └── reservasApi.ts         # Cliente GET/POST Apps Script y datos mock
 │   ├── types/
 │   │   └── reserva.ts             # Tipos de dominio y catálogo de habitaciones
-│   ├── App.tsx                    # Estado principal y coordinación de vistas
+│   ├── App.tsx                    # Estado principal, caché offline y vistas
 │   ├── index.css                  # Configuración base de Tailwind CSS v4
-│   └── main.tsx                   # Punto de entrada React
+│   └── main.tsx                   # Punto de entrada React y registro de SW
 ├── index.html
 ├── vite.config.ts
 └── package.json

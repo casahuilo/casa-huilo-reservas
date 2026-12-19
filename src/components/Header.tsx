@@ -1,4 +1,4 @@
-import { Plus, RefreshCw } from 'lucide-react';
+import { Download, Plus, RefreshCw } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
@@ -8,6 +8,8 @@ interface HeaderProps {
   isLoading: boolean;
   lastUpdated: Date | null;
   isDemoMode: boolean;
+  canInstall?: boolean;
+  onInstall?: () => void;
 }
 
 export function Header({
@@ -16,6 +18,8 @@ export function Header({
   isLoading,
   lastUpdated,
   isDemoMode,
+  canInstall = false,
+  onInstall,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-stone-200/90 bg-white/95 backdrop-blur-md">
@@ -50,6 +54,19 @@ export function Header({
         </div>
 
         <div className="flex shrink-0 items-center gap-2.5">
+          {canInstall && onInstall && (
+            <button
+              type="button"
+              onClick={onInstall}
+              aria-label="Instalar aplicación Casa-Huilo"
+              title="Instalar app"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 text-sm font-semibold text-emerald-900 shadow-xs transition hover:border-emerald-400 hover:bg-emerald-100 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 cursor-pointer md:h-12 md:px-4 md:text-base"
+            >
+              <Download size={18} aria-hidden="true" />
+              <span className="hidden md:inline">Instalar</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onRefresh}
